@@ -1,0 +1,6 @@
+listing_id,district,living_area,rooms,year_built,elevator,monthly_fee,price,price_per_sqm
+A1120,Angered,133,4.5,1965.0,yes,5510.0,2754000,20707.0
+A1006,Angered,89,3.5,1984.0,yes,4720.0,1866000,20966.0
+A1151,Angered,38,1.0,1964.0,yes,2220.0,818000,21526.0
+A1130,Angered,61,1.5,,yes,3570.0,1330000,21803.0
+A1150,Angered,72,3.0,,no,4070.0,1570000,21806.0

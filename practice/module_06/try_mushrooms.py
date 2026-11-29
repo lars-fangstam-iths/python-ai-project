@@ -13,9 +13,14 @@ df = pd.read_csv(path, header=None, names=columns)
 
 df = df.replace(mappings)
 
+print("SHAPE:")
 print(df.shape)
+print("INFO:")
 print(df.info())
+print("HEAD:")
 print(df.head())
+print("DESCRIBE:")
+print(df.describe())
 print(df["class"].value_counts())
 
 # Value	Column	Meaning
