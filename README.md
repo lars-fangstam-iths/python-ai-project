@@ -22,3 +22,12 @@ This project is intended for educational and non-commercial purposes.
 
 ## Cleaning the Dataset
 
+| Problem | Decision | Why |
+|---|---|---|
+| <what you found, and how many rows> | <what you did> | <why that is right for this data> |
+| <the next problem> | <what you did> | <why> |
+
+| Problem | Decision | Why |
+|---|---|---|
+| <what you found, and how many rows> | <what you did> | <why that is right for this data> |
+| <the next problem> | <what you did> | <why> |
