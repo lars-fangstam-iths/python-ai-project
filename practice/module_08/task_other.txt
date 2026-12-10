@@ -1,0 +1,26 @@
+Task 15: Choose a Figure
+
+Which kind of figure would you choose, and why?
+
+How the monthly fees are spread
+A histogram, or a box plot: how one number is spread.
+
+Whether older buildings have lower prices per square meter
+A scatter plot of year built against price per square meter: whether two numbers go together.
+
+The number of apartments in each district
+A bar chart: one number per group.
+
+How the median price has changed year by year
+A line chart: change over time.
+
+****
+
+Task 16: Read the Box Plot
+
+Look at the box plot from Task 10.
+Which district has the widest spread of prices per square meter, and which has the narrowest?
+Linné, Örgryte and Centrum have the widest boxes, all about the same: their prices
+per square meter vary the most. Angered has by far the narrowest: most apartments
+there cost about the same per square meter.
+Read the height of the box, not the position of the line.
