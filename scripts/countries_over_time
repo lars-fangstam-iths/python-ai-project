@@ -1,0 +1,72 @@
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from country_codes import all_noc_codes
+
+DATA = Path(__file__).parent.parent / "practice/data"
+FIGURES = Path(__file__).parent.parent / "practice/figures"
+
+athletes = pd.read_csv(DATA / "olympics_dataset_cleaned.csv")
+
+athletes_total_medals = athletes.groupby("NOC")["Medal"].count()
+top_ten_countries = athletes_total_medals.sort_values(ascending=False).head(10)
+# print(f"top_ten_countries: \n{top_ten_countries}")
+# NOC
+# USA    16774
+# GBR    11998
+# ...
+
+every_years = athletes["Year"].unique()
+
+# print(f"every_years: \n{every_years}")
+# [1992 2012 1920 1900 ... 2024]
+
+# top_ten_countries.index gives us the country code.
+medals_by_year = athletes[athletes["NOC"].isin(top_ten_countries.index)].groupby(["Year", "NOC"])["Medal"].count()
+
+# print(f"medals_by_year: \n{medals_by_year}")
+# Year  NOC
+# 1896  AUS      5
+#       FRA     26
+#       GBR     25
+#       GER     94
+#       HUN     18
+#             ...
+# 2024  HUN    255
+#       ITA    610
+#       JPN    598
+#       SWE    173
+#       USA    854
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+# reset_index turns a MultiIndex series into a DataFrame.
+medals_df = medals_by_year.reset_index()
+
+# print(f"medals_df: \n{medals_df}")
+#      Year  NOC  Medal
+# 0    1896  AUS      5
+# 1    1896  FRA     26
+# 2    1896  GBR     25
+# 3    1896  GER     94
+# 4    1896  HUN     18
+# ..    ...  ...    ...
+# 281  2024  HUN    255
+# 282  2024  ITA    610
+# 283  2024  JPN    598
+# 284  2024  SWE    173
+# 285  2024  USA    854
+
+sns.lineplot(data=medals_df, ax=ax, x="Year", y="Medal", hue="NOC")
+
+ax.set_title("Medal Count over time by Country")
+ax.set_xlabel("Year")
+ax.set_ylabel("Number of Medals")
+ax.legend()
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+
+save_path = FIGURES / "my_figures" / "countries_over_time.png"
+fig.savefig(save_path, bbox_inches="tight")
+print(f"Saved {save_path}")
