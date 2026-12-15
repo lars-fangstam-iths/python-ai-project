@@ -1,33 +1,31 @@
 from pathlib import Path
 import pandas as pd
+from scripts.country_codes import all_noc_codes
 
 DATA = Path(__file__).parent / "practice/data"
 
-medalists = pd.read_csv(DATA / "olympics_dataset.csv")
+raw = pd.read_csv(DATA / "olympics_dataset.csv")
 
-print(f"Rows and columns:\n{medalists.shape}")
-print(f"Head:\n{medalists.head()}")
-print(f"Tail:\n{medalists.tail()}")
+print(raw.shape) # (252565, 11)
 
-# How many medalists have missing values?
-# dropna only catches NaN/None values.
-without_missing_value = medalists.dropna()
-print(f"Medalists with no missing values:\n{len(without_missing_value)}")
-print(f"Medalists with missing values:\n{len(medalists) - len(without_missing_value)}")
-# missing_value = medalists.dropna(subset=["living_area", "price"])
+cleaned = raw.copy()
+# Replace Team with country names from NOC codes:
+cleaned["Team"] = cleaned["NOC"].map(all_noc_codes)
+# If the NOC code did not exist in the list, Team will now be NaN. Remove those:
+cleaned = cleaned.dropna(subset=["Team"])
 
-# Categories:
-# player_id
-# Name Sex
-# Team
-# NOC
-# Year
-# Season
-# City
-# Sport
-# Event
-# Medal
+invalid_team_names = raw[raw["Team"] != raw["NOC"].map(all_noc_codes)].copy()
+print(len(invalid_team_names))
 
-for col in medalists.columns:
-    print(f"\n{col}:")
-    print(medalists[col].value_counts(dropna=False))
+# Make sure all City names have their english names, for consistency.
+# Only Athens and Moscow needs to be fixed.
+cleaned["City"] = cleaned["City"].replace({
+    "Athina": "Athens",
+    "Moskva": "Moscow"
+})
+
+print(f"raw length: {len(raw)}")
+print(f"cleaned length: {len(cleaned)}")
+print(f"rows removed: {len(raw) - len(cleaned)}")
+
+cleaned.to_csv(DATA / "olympics_dataset_cleaned.csv", index=False)

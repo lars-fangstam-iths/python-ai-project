@@ -1,0 +1,141 @@
+Just for me writing things down.
+
+The dataset is called: Summer Olympics Medals (1896-2024)
+but it includes all athlietes, not only medalists.
+
+252565 rows, 11 columns
+print(f"Rows and columns:\n{medalists.shape}")
+print(f"Head:\n{medalists.head()}")
+print(f"Tail:\n{medalists.tail()}")
+
+##
+
+Info
+There are 252565 rows, every column has 252565 Non-Null values,
+so there are no null values is any column.
+print(f"Info:\n{medalists.info()}")
+
+Missing values
+All columns have 0 missing values.
+print(f"\nMissing values:\n{medalists.isna().sum()}")
+
+##
+
+Describe
+The lowest player_id is 0, which is unusual, but ok.
+Year: min is 1896, and max is 2024, looks correct.
+A player_id can be in the dataset multiple times, if multiple participations.
+
+!!! Some team names: "Satchmo", "Mainz", "Solos Carex", "Dow Jones", "Digby"
+There are hundreds of Team names that are not actual countries.
+Should be a country, I need to go through them and clear out those.
+Asked an AI to give us current and historical country names.
+Go through names, Tibet (de facto) => Tibet for example. Add Wales and Scotland (for football).
+Removed team names that should be correct:
+Bosnia & Herzegovina => Bosnia and Herzegovina
+HOL was changed to NED for the Netherlands for the 1992 Games, reflecting the change in designation from Holland.
+IRN was changed to IRI for Iran for the 1992 Games, reflecting the change in designation to Islamic Republic of Iran.
+
+!!! NOC codes:
+"UNK" ("unknown" - remove these)
+
+!!! City names:
+"Athina" instead of "Athens"
+"Moskva" instead of "Moscow"
+Make naming consistent.
+
+84.6% of records have "No medal".
+No medal    213747
+Bronze       13070
+Gold         13002
+Silver       12746
+List includes more than medalists, ok for now, unless we want only medalists.
+
+Same player_id multiple times, make sure athlete has the same name, so it is the same person.
+
+(??? too much ???) If a /event/etc name is in the dataset multiple times, make spelling consistent.
+
+print(f"\nDescribe:\n{medalists.describe()}")
+
+##
+
+Value counts
+print(f"\nValue counts:\n{medalists.value_counts()}")
+
+##
+
+How many medalists have missing values?
+dropna only catches NaN/None values.
+without_missing_value = medalists.dropna()
+print(f"Medalists with no missing values:\n{len(without_missing_value)}")
+print(f"Medalists with missing values:\n{len(medalists) - len(without_missing_value)}")
+missing_value = medalists.dropna(subset=["living_area", "price"])
+
+Categories:
+player_id: Unique identifier for each athlete.
+Name: Name of the athlete.
+Sex: Gender of the athlete (Male (M) / Female (F)).
+Team: Country the athlete represented (ex. Sweden).
+NOC: National Olympic Committee code for the country (ex. SWE).
+Year: Year of the Olympic Games.
+Season: Season of the Olympic Games (Summer).
+City: Host city of the Olympic Games.
+Sport: Sport category in which the athlete competed (ex. Athletics).
+Event: Specific event within the sport (ex. Women's 100m).
+Medal: Type of medal awarded (Gold, Silver, Bronze) or "No medal" if not awarded.
+
+for col in medalists.columns:
+    print(f"\n{col}:")
+    print(medalists[col].value_counts(dropna=False))
+
+
+TEAM NAMES
+
+Check Team names, they should be the name of a country.
+Many are not real countries, like "Swedish Star" or "Sydney Rowing Club".
+Some have suffixes like "Malaysia-1" and "Malaysia-2".
+Wales and Scotland will count as GBR, but they do not appear to have their own NOC code.
+
+how many rows have a Team name that does not match the NOC code you get when you give that rows NOC code to all_noc_codes.
+invalid_team_names = raw[raw["Team"] != raw["NOC"].map(all_noc_codes)].copy()
+print(len(invalid_team_names))
+
+unique_team_names = raw["Team"].unique()
+unique_team_names = cleaned["Team"].unique()
+unique_team_names.sort()
+print("UNIQUE TEAM NAMES")
+print(len(unique_team_names))
+
+
+Problem
+Each athlete has a Team name that should be a country name (ex. Sweden). They also have an NOC code (ex. SWE).
+Many Team names are not real countries, like "Swedish Star" or "Sydney Rowing Club".
+Some have suffixes like "Malaysia-1" and "Malaysia-2".
+There are 252565 rows. 9527 have a Team name that does not Match the NOC code.
+Decision
+Create a list of NOC codes and matching country name (scripts/country_codes.py).
+Replace all Team names with the country name gotten from that list.
+Why
+I want to use the data to look at athletes and countries.
+A team name like "Sydney Rowing Club" is not really interesting.
+There are 1193 unique Team names before cleaning.
+Better with 226 country names and not a lot of nonsense.
+
+CITY NAMES
+
+Check City names, not many, go through them manually.
+city_names = raw["City"].unique()
+city_names.sort()
+print(len(city_names))
+for city in city_names:
+    print(city)
+
+Verify that cleaning Cities worked:
+print(f"Athina count: {(raw['City'] == 'Athina').sum()} (should be 0)")
+print(f"Athens count: {(raw['City'] == 'Athens').sum()} (should be more than 0)")
+print(f"Moskva count: {(raw['City'] == 'Moskva').sum()} (should be 0)")
+print(f"Moscow count: {(raw['City'] == 'Moscow').sum()} (should be more than 0)")
+
+Print NOC and Team for all remaining rows
+for idx, row in cleaned.iterrows():
+    print(row.NOC, row.Team)
