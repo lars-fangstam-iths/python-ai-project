@@ -1,0 +1,48 @@
+Task 19: Regression or Classification
+
+Regression or classification? What is the target, and which features could you suggest?
+
+Predict how many days an apartment stays for sale.
+Regression.
+Target: number of days.
+Features: Living area. Price. All of it.
+Solution: Regression. The target is a number of days. The features could be price,
+size and district.
+
+Predict whether an email is spam.
+Classification.
+Solution: Classification. The target is spam or not spam. The features could be
+the words in it, who sent it and how many links it has.
+
+Predict a used car’s price from its age and mileage.
+Regression.
+Target: price.
+Features: age, condition.
+Solution: Regression. The target is the price, and the features are the age and the mileage.
+
+Predict which of three plans a customer will choose.
+Classification.
+Solution: Classification, with three classes. The target is the plan. The features
+could be the customer’s age, how often they use the service and what they paid before.
+
+
+****
+
+Task 20: Short Answers
+
+Answer in a sentence or two each:
+
+Which kind of learning, and why: grouping customers who buy alike, when nobody has labeled them?
+Trial and error learnign (or whatever it is called)? Give the AI feedback after each guess?
+Solution: Unsupervised learning. There are no right answers to learn from, so the model
+looks for groups itself.
+
+In Task 9, which is the hyperparameter, and what are the parameters?
+Hyperparameter is what you use to train the model. Not too sure about what it is.
+Solution: max_depth=4 is a hyperparameter: you chose it before training. The parameters
+are the questions and the split values the tree learned from the data.
+
+Why is the scaler saved together with the model in Task 17?
+So other people using your model will get the same results.
+Solution: So that new data is scaled exactly like the training data, with the same learned values.
+Without the scaler, the predictions would be wrong, as in Task 12.
