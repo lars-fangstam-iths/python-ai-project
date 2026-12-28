@@ -1,0 +1,25 @@
+Task 16: Choose a Metric
+Which metric, and why?
+
+You predict apartment prices, and one miss of 2 million is much worse than ten misses of 200,000.
+1 A filter that sorts out spam. A real email in the spam folder is worse than a spam in the inbox.
+2 A test that finds a serious illness. Missing a sick person is much worse than a false alarm.
+3 Hint. Which mistake matters most in each case? Think of recall_score, mean_squared_error(...) ** 0.5 and precision_score.
+
+1 RMSE, which counts large misses more than the MAE does.
+2 Precision for spam: of what the filter calls spam, almost all should really be spam.
+3 Recall for the illness: of the sick, almost all should be found, even with some false alarms.
+
+
+Task 17: Guard the Test Data
+Why is the test data used only once, at the end, and not while you compare models and tune them?
+
+Because if you use the test data to train the model it will be good on predicting the test data,
+and you don't know how good it really is, if it learned the pattern.
+
+Hint. Which rows did you give cross_val_score and GridSearchCV.fit when you chose a model and its settings?
+
+Every time you choose by looking at the test result, the test helps the choice.
+After many looks, you have picked the model that happens to fit the test data best,
+and the test result is too good, like leakage. Cross-validation on the training data is for choosing,
+and the test data is for the one, final measurement.
