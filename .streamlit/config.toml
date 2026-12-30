@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#d42d97"
+
+[server]
+address = "localhost"
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false

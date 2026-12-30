@@ -228,3 +228,4 @@ desktop.ini
 
 # Vim Editor
 *.swp
+models/model.joblib
